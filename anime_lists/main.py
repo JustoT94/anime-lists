@@ -13,3 +13,7 @@ def index():
             "jwt_secret_length": len(cfg.get("JWT_SECRET", "")),
         }
     )
+
+@main_bp.route("/health")
+def health_check():
+    return jsonify({"status": "ok"}), 200
