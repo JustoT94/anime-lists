@@ -1,0 +1,30 @@
+services:
+
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://anime_lists_user:anime_lists_password@db/anime_lists_db
+      - JWT_SECRET=your_jwt_secret_key
+      - SECRET_KEY=your_flask_secret_key
+    depends_on:
+      db:
+        condition: service_healthy    
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: anime_lists_user
+      POSTGRES_PASSWORD: anime_lists_password
+      POSTGRES_DB: anime_lists_db
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U anime_lists_user"]
+      interval: 5s
+      timeout: 5s
+      retries: 5   
+    
+volumes:
+  db_data:
